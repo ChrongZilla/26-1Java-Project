@@ -1,9 +1,6 @@
 import java.util.Scanner;
 
-import service.ICRUD;
 import service.MenuCRUD;
-
-import java.util.Scanner;
 
 class Main {
     public static void main(String[] args) {
