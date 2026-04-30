@@ -67,4 +67,44 @@ public class MenuCRUD implements ICRUD {
             System.out.printf("%d. %s\n", i+1, list.get(i).toString());
     }
 
+    @Override
+    public void updateMenu() {
+        // 리스트 확인
+        if(list.isEmpty()) {
+            System.out.println("The menu is empty, so there is nothing to update.");
+            return;
+        }
+
+        System.out.println("Edit a Menu\n");
+
+        System.out.println("==============================================================");
+        printMenu();
+        System.out.println("==============================================================");
+
+        // 수정할 항목의 번호 (1 이상 리스트 사이즈 이하) 오입력 방지
+        int menuIndex;
+        while(true) {
+            System.out.print("Menu number to update (quit : 0) > ");
+            menuIndex = sc.nextInt();
+            sc.nextLine(); // 입력 버퍼 제거
+
+            if(menuIndex == 0) return;
+            else if(menuIndex > 0 && menuIndex <= list.size())
+                break;
+            else System.out.println("Wrong number. Enter a number between 1 and " + list.size() + ".");
+        }
+
+        // 수정하고자 하는 항목의 새로운 내용 입력
+        System.out.printf("%s\n", list.get(menuIndex-1).toString());
+        System.out.print("New menu name : ");
+        String newFoodName = sc.nextLine();
+        System.out.print("New menu description : ");
+        String newDescription = sc.nextLine();
+
+        // list 내용을 보여주고 수정할 번호 입력 후 setter를 사용해 해당 인덱스 내용 덮어쓰기
+        list.get(menuIndex - 1).setMenuDescription(newDescription);
+        System.out.println("Menu updated.");
+    }
+
+
 }
