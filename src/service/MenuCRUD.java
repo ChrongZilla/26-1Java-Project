@@ -34,6 +34,8 @@ public class MenuCRUD implements ICRUD {
         System.out.print("Menu price : ");
         price = sc.nextInt();
 
+        sc.nextLine();
+
         // 객체 생성
         Menu newMenu = new Menu(menuName, menuDescription, price);
 
@@ -56,7 +58,7 @@ public class MenuCRUD implements ICRUD {
     public void printMenu() {
         // 리스트 확인
         if(list.isEmpty()) {
-            System.out.println("The menu is empty. Add a menu first.");
+            System.out.println("\nThe menu is empty. Add a menu first.");
             return;
         }
 
@@ -65,6 +67,7 @@ public class MenuCRUD implements ICRUD {
         else System.out.println("Total " + list.size() + " items");
         for(int i = 0; i < list.size(); i++)
             System.out.printf("%d. %s\n", i+1, list.get(i).toString());
+        System.out.println();
     }
 
     @Override
@@ -84,7 +87,7 @@ public class MenuCRUD implements ICRUD {
         // 수정할 항목의 번호 (1 이상 리스트 사이즈 이하) 오입력 방지
         int menuIndex;
         while(true) {
-            System.out.print("Menu number to update (quit : 0) > ");
+            System.out.print("Menu number to update (quit : 0) : ");
             menuIndex = sc.nextInt();
             sc.nextLine(); // 입력 버퍼 제거
 
@@ -123,7 +126,7 @@ public class MenuCRUD implements ICRUD {
         // 삭제할 항목의 번호 (1 이상 리스트 사이즈 이하) 오입력 방지
         int menuIndex;
         while(true) {
-            System.out.print("Menu number to delete (quit : 0) > ");
+            System.out.print("Menu number to delete (quit : 0) : ");
             menuIndex = sc.nextInt();
             sc.nextLine();
 
@@ -138,5 +141,11 @@ public class MenuCRUD implements ICRUD {
         System.out.printf("%s\n", list.get(menuIndex-1).toString());
         list.remove(menuIndex - 1);
         System.out.println("Menu deleted.");
+    }
+
+    public void sortByName() {
+        list.sort(Comparator.comparing(Menu::getMenuName));
+        System.out.println("Sorted by name!\n");
+        printMenu();
     }
 }
