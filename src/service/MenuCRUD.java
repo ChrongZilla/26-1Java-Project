@@ -51,4 +51,20 @@ public class MenuCRUD implements ICRUD {
         }
         return false;
     }
+
+    @Override
+    public void printMenu() {
+        // 리스트 확인
+        if(list.isEmpty()) {
+            System.out.println("The menu is empty. Add a menu first.");
+            return;
+        }
+
+        // 수정 및 삭제가 편리하도록 인덱스 번호와 내용 함께 출력
+        if(list.size() == 1) System.out.println("Only " + list.size() + " item");
+        else System.out.println("Total " + list.size() + " items");
+        for(int i = 0; i < list.size(); i++)
+            System.out.printf("%d. %s\n", i+1, list.get(i).toString());
+    }
+
 }
