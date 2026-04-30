@@ -106,5 +106,37 @@ public class MenuCRUD implements ICRUD {
         System.out.println("Menu updated.");
     }
 
+    @Override
+    public void deleteMenu() {
+        // 리스트 확인
+        if(list.isEmpty()) {
+            System.out.println("The menu is empty, so there is nothing to delete.");
+            return;
+        }
 
+        System.out.println("Delete a menu\n");
+
+        System.out.println("==============================================================");
+        printMenu();
+        System.out.println("==============================================================");
+
+        // 삭제할 항목의 번호 (1 이상 리스트 사이즈 이하) 오입력 방지
+        int menuIndex;
+        while(true) {
+            System.out.print("Menu number to delete (quit : 0) > ");
+            menuIndex = sc.nextInt();
+            sc.nextLine();
+
+            if(menuIndex == 0) return;
+            else if(menuIndex > 0 && menuIndex <= list.size()) {
+                break;
+            }
+            else System.out.println("Wrong number. Enter a number between 1 and " + list.size() + ".");
+        }
+
+        // list 내용을 보여주고 삭제할 항목 번호를 입력받아 리스트에서 제거
+        System.out.printf("%s\n", list.get(menuIndex-1).toString());
+        list.remove(menuIndex - 1);
+        System.out.println("Menu deleted.");
+    }
 }
