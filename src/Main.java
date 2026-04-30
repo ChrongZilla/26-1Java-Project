@@ -1,5 +1,6 @@
 import java.util.Scanner;
 
+import service.ICRUD;
 import service.MenuCRUD;
 
 class Main {
@@ -22,11 +23,12 @@ class Main {
     }
 
     void j071() {
-        // int menu, quit = 0;
+        int menu, quit = 0;
         Scanner sc = new Scanner(System.in);
         // 객체 생성 및 초기화
-        ICRUD manager = new MenuCRUD();
-        boolean quit = false;
+        MenuCRUD manager = new MenuCRUD();
+        // boolean quit = false;
+        /*
         do {
             System.out.print("> ");
             // 한 줄을 통째로 입력받아 첫 번째 명령어만 추출해서 사용
@@ -47,7 +49,7 @@ class Main {
                     manager.updateMenu();
                     break;
 
-                /*
+
                 case "ls":
                     // ls의 경우 뒤에 name, date, desc 명령어가 들어갈 수 있음 => 한 줄을 통째로 입력받은 line에서 해당 명령어가 들어가면 그에 따른 기능 호출해 정리하고 출력
                     if (line.contains("name"))
@@ -58,7 +60,7 @@ class Main {
                         manager.reverseList();
                     manager.printItem();
                     break;
-                */
+
 
                 case "?":
                     displayHelp();
@@ -73,19 +75,22 @@ class Main {
                     break;
             }
         } while (!quit);
-        /*
+        */
         while(true) {
-            System.out.println("Menu> 1 Add 2 Edit 3 List 4 Delete 0 Exit");
+            System.out.println("Menu> 1 Add 2 Edit 3 List 4 Delete 5 Sort By Name 0 Exit");
             menu = sc.nextInt();
+            // sc.nextLine();
             switch(menu) {
-                case 1: manager.addItem(); break;
-                case 2: manager.updateItem(); break;
-                case 3: manager.printItem(); break;
-                case 4: manager.deleteItem(); break;
+                case 1: manager.addMenu(); break;
+                case 2: manager.updateMenu(); break;
+                case 3: manager.printMenu(); break;
+                case 4: manager.deleteMenu(); break;
+                case 5: manager.sortByName(); break;
                 default: quit = 1;
             }
             if(quit == 1) break;
+
         }
-        */
+
     }
 }

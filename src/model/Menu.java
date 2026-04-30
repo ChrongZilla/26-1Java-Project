@@ -27,6 +27,7 @@ public class Menu {
     // toString() 오버라이딩으로 원하는 출력 포맷 설정
     @Override
     public String toString() {
-        return "[" + menuName + "] : " + menuDescription + " | " + price + "원";
+        // return "[" + menuName + "] : " + menuDescription + " | " + price + "원";
+        return String.format("%-10s | %-35s | %d원", menuName, menuDescription, price);
     }
 }
