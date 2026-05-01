@@ -410,14 +410,15 @@ public class SubscriptionService implements ICRUD {
 
             // 현재 list에 들어있는 Subscription 객체들을 하나씩 꺼내와 정보들을 쉼표로 구분해 한 줄로 저장
             for(Subscription sub : list) {
-                String data = sub.getServiceName() + "," +
-                        sub.getCategory() + "," +
-                        sub.getPaymentDate() + "," +
-                        sub.getPaymentMethod() + "," +
-                        sub.getPrice();
+                StringBuilder data = new StringBuilder();
+                data.append(sub.getServiceName()).append(",")
+                        .append(sub.getCategory()).append(",")
+                        .append(sub.getPaymentDate()).append(",")
+                        .append(sub.getPaymentMethod()).append(",")
+                        .append(sub.getPrice());
 
                 // 한 줄의 문자열을 파일에 기록하고 다음 데이터를 위해 줄바꿈
-                pw.println(data);
+                pw.println(data.toString());
             }
 
             System.out.println("\nData saving complete!\n");
