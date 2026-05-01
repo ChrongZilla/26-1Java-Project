@@ -1,5 +1,6 @@
 package service;
 
+import java.io.*;
 import java.util.*;
 import model.Subscription;
 
@@ -62,7 +63,7 @@ public class SubscriptionService implements ICRUD {
         }
 
         // 객체 생성
-        Subscription newSubscription = new Subscription(serviceName, category, price, paymentDate, paymentMethod);
+        Subscription newSubscription = new Subscription(serviceName, category, paymentDate, paymentMethod, price);
 
         // list에 추가
         list.add(newSubscription);
