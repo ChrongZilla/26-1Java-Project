@@ -405,26 +405,29 @@ public class SubscriptionService implements ICRUD {
 
     public void saveFile() {
         try {
+            // Service.txt 라는 이름의 파일에 데이터를 쓰기 위해 PrintWriter 객체 생성
             PrintWriter pw = new PrintWriter("Service.txt");
 
+            // 현재 list에 들어있는 Subscription 객체들을 하나씩 꺼내와 정보들을 쉼표로 구분해 한 줄로 저장
             for(Subscription sub : list) {
-                // 쉼표로 구분해 한 줄로 저장
-                String data = sub.getServiceName() + "," +
-                        sub.getCategory() + "," +
-                        sub.getPaymentDate() + "," +
-                        sub.getPaymentMethod() + "," +
-                        sub.getPrice();
-                pw.println(data); // 파일에 기록하고 줄바꿈
+                StringBuilder data = new StringBuilder();
+                data.append(sub.getServiceName()).append(",")
+                        .append(sub.getCategory()).append(",")
+                        .append(sub.getPaymentDate()).append(",")
+                        .append(sub.getPaymentMethod()).append(",")
+                        .append(sub.getPrice());
+
+                // 한 줄의 문자열을 파일에 기록하고 다음 데이터를 위해 줄바꿈
+                pw.println(data.toString());
             }
 
             System.out.println("\nData saving complete!\n");
 
-            // 파일 쓰기가 끝났으면 반드시 닫아줘야 파일에 저장됨.
+            // 파일 쓰기가 끝났으면 반드시 닫아줘야 파일에 저장됨 -> 안하면 비어있는 파일.
             pw.close();
         } catch (IOException e) {
+            // 파일을 생성하거나 쓰는 과정에서 권한 부족, 디스크 용량 부족 등의 에러가 발생하면 에러 메세지를 포함해 프로그램 중단
             throw new RuntimeException(e);
         }
     }
-
-
 }
