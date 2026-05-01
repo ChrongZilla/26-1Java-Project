@@ -405,37 +405,47 @@ public class SubscriptionService implements ICRUD {
 
     public void saveFile() {
         try {
+            // Service.txt 라는 이름의 파일에 데이터를 쓰기 위해 PrintWriter 객체 생성
             PrintWriter pw = new PrintWriter("Service.txt");
 
+            // 현재 list에 들어있는 Subscription 객체들을 하나씩 꺼내와 정보들을 쉼표로 구분해 한 줄로 저장
             for(Subscription sub : list) {
-                // 쉼표로 구분해 한 줄로 저장
                 String data = sub.getServiceName() + "," +
                         sub.getCategory() + "," +
                         sub.getPaymentDate() + "," +
                         sub.getPaymentMethod() + "," +
                         sub.getPrice();
-                pw.println(data); // 파일에 기록하고 줄바꿈
+
+                // 한 줄의 문자열을 파일에 기록하고 다음 데이터를 위해 줄바꿈
+                pw.println(data);
             }
 
             System.out.println("\nData saving complete!\n");
 
-            // 파일 쓰기가 끝났으면 반드시 닫아줘야 파일에 저장됨.
+            // 파일 쓰기가 끝났으면 반드시 닫아줘야 파일에 저장됨 -> 안하면 비어있는 파일.
             pw.close();
         } catch (IOException e) {
+            // 파일을 생성하거나 쓰는 과정에서 권한 부족, 디스크 용량 부족 등의 에러가 발생하면 에러 메세지를 포함해 프로그램 중단
             throw new RuntimeException(e);
         }
     }
 
     public void loadFile() {
+        // 기존 리스트에 남아있던 모든 데이터 삭제 -> 데이터 중복 방지
         list.clear();
 
         try {
+            // Service.txt 파일을 읽어오기 위한 Scanner 객체 생성
             Scanner scf = new Scanner(new File("Service.txt"));
 
+            // 파일에 읽어올 다음 줄이 남아있는 동안 계속 반복
             while(scf.hasNextLine()) {
+                // 한 줄을 통째로 문자열로 받아와 쉼표를 기준으로 쪼개서 배열에 저장
                 String line = scf.nextLine();
                 String[] info = line.split(",");
 
+                // 쪼개진 데이터를 알맞은 데이터 타입으로 변환하여 변수에 저장
+                // if문을 사용해 쪼개진 데이터가 변수의 개수와 동일한지 확인
                 if(info.length == 5) {
                     String name = info[0];
                     String category = info[1];
@@ -443,6 +453,7 @@ public class SubscriptionService implements ICRUD {
                     String method = info[3];
                     int price = Integer.parseInt(info[4]);
 
+                    // 변환한 데이터를 새로운 Subscription 객체를 생성해 리스트에 추가
                     list.add(new Subscription(name, category, date, method, price));
                 }
             }
@@ -451,6 +462,7 @@ public class SubscriptionService implements ICRUD {
 
             scf.close();
         } catch (FileNotFoundException e) {
+            // Service.txt 파일이 존재하지 않는 경우 에러 메세지를 포함해 프로그램 중단
             throw new RuntimeException(e);
         }
     }
