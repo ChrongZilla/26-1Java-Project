@@ -1,0 +1,2 @@
+Netflix,OTT,23,Card,17000
+Tiving,OTT,26,Card,23000

@@ -76,7 +76,7 @@ class Main {
         } while (!quit);
         */
         while(true) {
-            System.out.println("Menu> 1 Add 2 Edit 3 List 4 Delete 5 Sort By Name 6 Search 0 Exit");
+            System.out.println("Menu> 1 Add 2 Edit 3 List 4 Delete 5 Sort By Name 6 Search 7 Save 0 Exit");
             menu = sc.nextInt();
             // sc.nextLine();
             switch(menu) {
@@ -86,6 +86,7 @@ class Main {
                 case 4: manager.deleteService(); break;
                 case 5: manager.sortByName(); break;
                 case 6: manager.searchService(); break;
+                case 7: manager.saveFile(); break;
                 default: quit = 1;
             }
             if(quit == 1) break;

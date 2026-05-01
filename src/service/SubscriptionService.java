@@ -402,4 +402,29 @@ public class SubscriptionService implements ICRUD {
             System.out.println();
         }
     }
+
+    public void saveFile() {
+        try {
+            PrintWriter pw = new PrintWriter("Service.txt");
+
+            for(Subscription sub : list) {
+                // 쉼표로 구분해 한 줄로 저장
+                String data = sub.getServiceName() + "," +
+                        sub.getCategory() + "," +
+                        sub.getPaymentDate() + "," +
+                        sub.getPaymentMethod() + "," +
+                        sub.getPrice();
+                pw.println(data); // 파일에 기록하고 줄바꿈
+            }
+
+            System.out.println("\nData saving complete!\n");
+
+            // 파일 쓰기가 끝났으면 반드시 닫아줘야 파일에 저장됨.
+            pw.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
 }
