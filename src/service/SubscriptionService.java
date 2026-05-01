@@ -129,6 +129,8 @@ public class SubscriptionService implements ICRUD {
         System.out.print("Which information would you like to change? (1.Service name  2.Category  3.Payment Date  4.Payment method  5.Price) : ");
         int whichUpdate = sc.nextInt();
 
+        sc.nextLine();
+
         if(whichUpdate == 1) {
             System.out.print("New service name : ");
             String updateServiceName = sc.nextLine();
@@ -209,5 +211,194 @@ public class SubscriptionService implements ICRUD {
         list.sort(Comparator.comparing(Subscription::getServiceName));
         System.out.println("Sorted by name!");
         printService();
+    }
+
+    public void searchService() {
+        // 리스트 확인
+        if(list.isEmpty()) {
+            System.out.println("\nThere is no service subscribed to yet.");
+            return;
+        }
+
+        System.out.println("\n*** Search service ***\n");
+        // 검색할 정보 종류 입력받기
+        System.out.print("What information would you like to search for? (1.Service name  2.Category  3.Payment Date  4.Payment method  5.Price) : ");
+        int search = sc.nextInt();
+
+        sc.nextLine();
+
+        if(search == 1) {
+            System.out.print("Service name to search : ");
+            String searchServiceName = sc.nextLine();
+            System.out.println("---------------------------------------------------------");
+            System.out.println("Service Name      Category    P_Date  P_Method     Price");
+            System.out.println("---------------------------------------------------------");
+            boolean isFound = false;
+
+            // 리스트를 돌며 범위 내에 있는지 확인
+            for (Subscription subscription : list) {
+                if (subscription.getServiceName().equals(searchServiceName)) {
+                    System.out.println(subscription);
+                    isFound = true; // 일치하면 true
+                }
+            }
+
+            // 찾은 결과가 하나도 없는 경우
+            if (!isFound) {
+                System.out.println("No matching search results found.");
+            }
+
+            System.out.println();
+        } else if(search == 2) {
+            System.out.print("Category to search : ");
+            String searchCategory = sc.nextLine();
+
+            System.out.println("---------------------------------------------------------");
+            System.out.println("Service Name      Category    P_Date  P_Method     Price");
+            System.out.println("---------------------------------------------------------");
+
+            boolean isFound = false;
+
+            // 리스트를 돌며 범위 내에 있는지 확인
+            for (Subscription subscription : list) {
+                if (subscription.getCategory().equals(searchCategory)) {
+                    System.out.println(subscription);
+                    isFound = true; // 일치하면 true
+                }
+            }
+
+            // 찾은 결과가 하나도 없는 경우
+            if (!isFound) {
+                System.out.println("No matching search results found.");
+            }
+
+            System.out.println();
+        } else if(search == 3) {
+            System.out.print("Payment peroid to search (ex. 1 -> 1 ~ 9 / 10 -> 10 ~ 19...) : ");
+            int searchPaymentDate = sc.nextInt();
+            sc.nextLine();
+
+            int start = searchPaymentDate;
+            int end;
+            if (start == 1) {
+                end = 9;
+                System.out.println("Search for days 1 to 9\n");
+            } else if(start == 10) {
+                end = 19;
+                System.out.println("Search for days 10 to 19\n");
+            } else if(start == 20) {
+                end = 29;
+                System.out.println("Search for days 20 to 29\n");
+            }
+            else {
+                end = 30;
+                System.out.println("Search for day 30\n");
+            }
+
+            System.out.println("---------------------------------------------------------");
+            System.out.println("Service Name      Category    P_Date  P_Method     Price");
+            System.out.println("---------------------------------------------------------");
+
+            boolean isFound = false;
+
+            // 리스트를 돌며 범위 내에 있는지 확인
+            for (Subscription subscription : list) {
+                int pDate = subscription.getPaymentDate();
+
+                // 결제일이 start와 end 사이인지 검사
+                if (pDate >= start && pDate <= end) {
+                    System.out.println(subscription);
+                    isFound = true; // 일치하면 true
+                }
+            }
+
+            // 찾은 결과가 하나도 없는 경우
+            if (!isFound) {
+                System.out.println("No matching search results found.");
+            }
+
+            System.out.println();
+        } else if(search == 4) {
+            System.out.print("Payment method (1.Kakao  2.Naver  3.Card  4.AppStore) : ");
+            int searchPaymentMethod = sc.nextInt();
+
+            sc.nextLine();
+
+            System.out.println("---------------------------------------------------------");
+            System.out.println("Service Name      Category    P_Date  P_Method     Price");
+            System.out.println("---------------------------------------------------------");
+
+            boolean isFound = false;
+
+            // 리스트를 돌며 범위 내에 있는지 확인
+            for (Subscription subscription : list) {
+                switch(searchPaymentMethod) {
+                    case 1:
+                        if (subscription.getPaymentMethod().equals("Kakao")) {
+                            System.out.println(subscription);
+                            isFound = true; // 일치하면 true
+                        }
+                        break;
+                    case 2:
+                        if (subscription.getPaymentMethod().equals("Naver")) {
+                            System.out.println(subscription);
+                            isFound = true; // 일치하면 true
+                        }
+                        break;
+                    case 3:
+                        if (subscription.getPaymentMethod().equals("Card")) {
+                            System.out.println(subscription);
+                            isFound = true; // 일치하면 true
+                        }
+                        break;
+                    case 4:
+                        if (subscription.getPaymentMethod().equals("AppStore")) {
+                            System.out.println(subscription);
+                            isFound = true; // 일치하면 true
+                        }
+                        break;
+                }
+            }
+
+            // 찾은 결과가 하나도 없는 경우
+            if (!isFound) {
+                System.out.println("No matching search results found.");
+            }
+
+            System.out.println();
+        } else if(search == 5) {
+            System.out.print("Price arrange to search (ex. 0 -> 0 ~ 9,999원 / 1 -> 10,000 ~ 19,999원...) : ");
+            int searchPrice = sc.nextInt();
+            sc.nextLine();
+
+            int start = searchPrice * 10000;
+            int end = start + 9999;
+
+            System.out.println("Search for " + start + " ~ " + end + "원\n");
+
+            System.out.println("---------------------------------------------------------");
+            System.out.println("Service Name      Category    P_Date  P_Method     Price");
+            System.out.println("---------------------------------------------------------");
+
+            boolean isFound = false;
+
+            // 리스트를 돌며 범위 내에 있는지 확인
+            for (Subscription subscription : list) {
+                int pPrice = subscription.getPrice();
+
+                // 가격이 start와 end 사이인지 검사
+                if (pPrice >= start && pPrice <= end) {
+                    System.out.println(subscription);
+                    isFound = true; // 일치하면 true
+                }
+            }
+
+            // 찾은 결과가 하나도 없는 경우
+            if (!isFound) {
+                System.out.println("No matching search results found.");
+            }
+
+            System.out.println();
+        }
     }
 }
