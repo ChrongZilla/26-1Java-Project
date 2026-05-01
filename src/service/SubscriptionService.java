@@ -18,7 +18,7 @@ public class SubscriptionService implements ICRUD {
         String serviceName, category, paymentMethod;
         int price, paymentDate;
 
-        System.out.println("Add a New Service");
+        System.out.println("\n*** Add a New Service ***");
         System.out.print("Service name : ");
         serviceName = sc.nextLine();
 
@@ -34,7 +34,7 @@ public class SubscriptionService implements ICRUD {
         System.out.print("Price : ");
         price = sc.nextInt();
 
-        System.out.print("Payment date (1 ~ 31) : ");
+        System.out.print("Payment date (1 ~ 30) : ");
         paymentDate = sc.nextInt();
 
         sc.nextLine();
@@ -66,7 +66,7 @@ public class SubscriptionService implements ICRUD {
 
         // list에 추가
         list.add(newSubscription);
-        System.out.println("Service added.");
+        System.out.println("Service added.\n");
     }
 
     public boolean isDuplicated(String foodName) {
@@ -88,8 +88,11 @@ public class SubscriptionService implements ICRUD {
         }
 
         // 수정 및 삭제가 편리하도록 인덱스 번호와 내용 함께 출력
-        if(list.size() == 1) System.out.println("Only " + list.size() + " service");
-        else System.out.println("Total " + list.size() + " services");
+        if(list.size() == 1) System.out.println("\nOnly " + list.size() + " service");
+        else System.out.println("\nTotal " + list.size() + " services");
+        System.out.println("------------------------------------------------------------");
+        System.out.println("Service Name         Category    P_Date  P_Method     Price");
+        System.out.println("------------------------------------------------------------");
         for(int i = 0; i < list.size(); i++)
             System.out.printf("%d. %s\n", i+1, list.get(i).toString());
         System.out.println();
@@ -103,11 +106,8 @@ public class SubscriptionService implements ICRUD {
             return;
         }
 
-        System.out.println("Edit a Menu\n");
-
-        System.out.println("==============================================================");
+        System.out.println("\n*** Edit a Menu ***");
         printService();
-        System.out.println("==============================================================");
 
         // 수정할 항목의 번호 (1 이상 리스트 사이즈 이하) 오입력 방지
         int serviceIndex;
@@ -123,19 +123,55 @@ public class SubscriptionService implements ICRUD {
             else System.out.println("Wrong number. Enter a number between 1 and " + list.size() + ".");
         }
 
-        // 업데이트 할 내용 선택.
-
-
-        // 수정하고자 하는 항목의 새로운 내용 입력
         System.out.printf("%s\n", list.get(serviceIndex-1).toString());
-        System.out.print("New service name : ");
-        String newFoodName = sc.nextLine();
-        System.out.print("New menu description : ");
-        String newDescription = sc.nextLine();
 
-        // list 내용을 보여주고 수정할 번호 입력 후 setter를 사용해 해당 인덱스 내용 덮어쓰기
-        list.get(serviceIndex - 1).setCategory(newDescription);
-        System.out.println("Service updated.");
+        // 업데이트 할 내용 선택 및 해당 항목의 새로운 내용 입력 후 setter를 사용해 해당 인덱스 내용 덮어쓰기
+        System.out.print("Which information would you like to change? (1.Service name  2.Category  3.Payment Date  4.Payment method  5.Price) : ");
+        int whichUpdate = sc.nextInt();
+
+        if(whichUpdate == 1) {
+            System.out.print("New service name : ");
+            String updateServiceName = sc.nextLine();
+            list.get(serviceIndex - 1).setServiceName(updateServiceName);
+        } else if(whichUpdate == 2) {
+            System.out.print("New category : ");
+            String updateCategory = sc.nextLine();
+            list.get(serviceIndex - 1).setCategory(updateCategory);
+        } else if(whichUpdate == 3) {
+            System.out.print("New payment date : ");
+            int updatePaymentDate = sc.nextInt();
+            list.get(serviceIndex - 1).setPaymentDate(updatePaymentDate);
+        } else if(whichUpdate == 4) {
+            StringBuilder updatePaymentMethod = new StringBuilder();
+            System.out.print("Payment method (1. Kakao Pay  2. Naver Pay  3. Credit/Check Card  4. Apple/Google Payment) : ");
+            int updatePay = sc.nextInt();
+            sc.nextLine(); // 입력 버퍼 제거
+            switch (updatePay) {
+                case 1:
+                    updatePaymentMethod.append("Kakao");
+                    break;
+                case 2:
+                    updatePaymentMethod.append("Naver");
+                    break;
+                case 3:
+                    updatePaymentMethod.append("Card");
+                    break;
+                case 4:
+                    updatePaymentMethod.append("AppStore");
+                    break;
+                default:
+                    System.out.println("[Warning] Wrong number. Please update your payment method.");
+                    updatePaymentMethod.append("Retype");
+                    break;
+            }
+            list.get(serviceIndex - 1).setPaymentMethod(updatePaymentMethod.toString());
+        } else if(whichUpdate == 5) {
+            System.out.print("New price : ");
+            int updatePrice = sc.nextInt();
+            list.get(serviceIndex - 1).setPrice(updatePrice);
+        }
+
+        System.out.println("Service updated.\n");
     }
 
     @Override
@@ -146,11 +182,8 @@ public class SubscriptionService implements ICRUD {
             return;
         }
 
-        System.out.println("Delete a service\n");
-
-        System.out.println("==============================================================");
+        System.out.println("\n*** Delete a service ***");
         printService();
-        System.out.println("==============================================================");
 
         // 삭제할 항목의 번호 (1 이상 리스트 사이즈 이하) 오입력 방지
         int serviceIndex;
@@ -169,12 +202,12 @@ public class SubscriptionService implements ICRUD {
         // list 내용을 보여주고 삭제할 항목 번호를 입력받아 리스트에서 제거
         System.out.printf("%s\n", list.get(serviceIndex-1).toString());
         list.remove(serviceIndex - 1);
-        System.out.println("Service deleted.");
+        System.out.println("Service deleted.\n");
     }
 
     public void sortByName() {
         list.sort(Comparator.comparing(Subscription::getServiceName));
-        System.out.println("Sorted by name!\n");
+        System.out.println("Sorted by name!");
         printService();
     }
 }
