@@ -39,8 +39,9 @@ public class SubscriptionService implements ICRUD {
 
         sc.nextLine();
 
-        System.out.print("Payment method : 1. Kakao Pay  2. Naver Pay  3. Credit/Check Card  4. Apple/Google Payment");
+        System.out.print("Payment method (1. Kakao Pay  2. Naver Pay  3. Credit/Check Card  4. Apple/Google Payment) : ");
         int pay = sc.nextInt();
+        sc.nextLine(); // 입력 버퍼 제거
         switch (pay) {
             case 1:
                 paymentMethod = "Kakao";
@@ -82,7 +83,7 @@ public class SubscriptionService implements ICRUD {
     public void printService() {
         // 리스트 확인
         if(list.isEmpty()) {
-            System.out.println("\nThere is no service subscribed to yet.");
+            System.out.println("There is no service subscribed to yet.");
             return;
         }
 
