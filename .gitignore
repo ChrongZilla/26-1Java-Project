@@ -58,6 +58,7 @@ out/
 .idea/
 *.iml
 src/j060/
+*.txt
 
 # mpeltonen/sbt-idea plugin
 .idea_modules/
