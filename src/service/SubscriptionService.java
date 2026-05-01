@@ -84,7 +84,7 @@ public class SubscriptionService implements ICRUD {
     public void printService() {
         // 리스트 확인
         if(list.isEmpty()) {
-            System.out.println("There is no service subscribed to yet.");
+            System.out.println("There is no service subscribed to yet.\n");
             return;
         }
 
@@ -103,7 +103,7 @@ public class SubscriptionService implements ICRUD {
     public void updateService() {
         // 리스트 확인
         if(list.isEmpty()) {
-            System.out.println("\nThere is no service subscribed to yet.");
+            System.out.println("There is no service subscribed to yet.\n");
             return;
         }
 
@@ -181,7 +181,7 @@ public class SubscriptionService implements ICRUD {
     public void deleteService() {
         // 리스트 확인
         if(list.isEmpty()) {
-            System.out.println("\nThere is no service subscribed to yet.");
+            System.out.println("There is no service subscribed to yet.\n");
             return;
         }
 
@@ -217,7 +217,7 @@ public class SubscriptionService implements ICRUD {
     public void searchService() {
         // 리스트 확인
         if(list.isEmpty()) {
-            System.out.println("\nThere is no service subscribed to yet.");
+            System.out.println("There is no service subscribed to yet.\n");
             return;
         }
 
@@ -426,5 +426,32 @@ public class SubscriptionService implements ICRUD {
         }
     }
 
+    public void loadFile() {
+        list.clear();
 
+        try {
+            Scanner scf = new Scanner(new File("Service.txt"));
+
+            while(scf.hasNextLine()) {
+                String line = scf.nextLine();
+                String[] info = line.split(",");
+
+                if(info.length == 5) {
+                    String name = info[0];
+                    String category = info[1];
+                    int date = Integer.parseInt(info[2]);
+                    String method = info[3];
+                    int price = Integer.parseInt(info[4]);
+
+                    list.add(new Subscription(name, category, date, method, price));
+                }
+            }
+
+            System.out.println("\nData loading complete!\n");
+
+            scf.close();
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
