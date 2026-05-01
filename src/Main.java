@@ -1,7 +1,6 @@
 import java.util.Scanner;
 
-import service.ICRUD;
-import service.MenuCRUD;
+import service.SubscriptionService;
 
 class Main {
     public static void main(String[] args) {
@@ -26,7 +25,7 @@ class Main {
         int menu, quit = 0;
         Scanner sc = new Scanner(System.in);
         // 객체 생성 및 초기화
-        MenuCRUD manager = new MenuCRUD();
+        SubscriptionService manager = new SubscriptionService();
         // boolean quit = false;
         /*
         do {
@@ -81,10 +80,10 @@ class Main {
             menu = sc.nextInt();
             // sc.nextLine();
             switch(menu) {
-                case 1: manager.addMenu(); break;
-                case 2: manager.updateMenu(); break;
-                case 3: manager.printMenu(); break;
-                case 4: manager.deleteMenu(); break;
+                case 1: manager.addService(); break;
+                case 2: manager.updateService(); break;
+                case 3: manager.printService(); break;
+                case 4: manager.deleteService(); break;
                 case 5: manager.sortByName(); break;
                 default: quit = 1;
             }
