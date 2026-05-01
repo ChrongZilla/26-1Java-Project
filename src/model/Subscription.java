@@ -35,6 +35,6 @@ public class Subscription {
     @Override
     public String toString() {
         // return "[" + menuName + "] : " + menuDescription + " | " + price + "원";
-        return String.format("%-20s | %-10s | %-8d원 | %-4d | %s", serviceName, category, price, paymentDate, paymentMethod);
+        return String.format("%-15s | %-10s | %-4d | %-9s | %d원", serviceName, category, paymentDate, paymentMethod, price);
     }
 }
