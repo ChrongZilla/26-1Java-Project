@@ -1,6 +1,7 @@
 package model;
 
 public class Subscription {
+    // 멤버 변수
     private String serviceName;         // 서비스 이름
     private String category;            // 카테고리
     private int paymentDate;            // 1 ~ 31
@@ -8,8 +9,10 @@ public class Subscription {
     private int price;                  // 가격
 
     // 생성자
+    // 기본 생성자
     public Subscription() {}
 
+    // 모든 변수가 매개변수에 포함된 생성자
     public Subscription(String serviceName, String category, int paymentDate, String paymentMethod, int price) {
         this.serviceName = serviceName;
         this.category = category;

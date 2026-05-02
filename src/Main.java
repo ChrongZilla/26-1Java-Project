@@ -10,6 +10,7 @@ class Main {
     void j071() {
         int menu, quit = 0;
         Scanner sc = new Scanner(System.in);
+        // 기본 생성자를 사용해 객체 생성
         SubscriptionService manager = new SubscriptionService();
         while(true) {
             System.out.println("Menu> 1.Add 2.List 3.Edit 4.Delete 5.Sort 6.Search 7.Save data 8.Load data 0.Exit");
