@@ -4,7 +4,7 @@
 
 # 📺 구독 서비스 관리 프로그램 (Subscription Management System)
 
-#### 설계 및 코드 함수 기능 설명 : https://versed-printer-482.notion.site/354589037a3f802ab749c491a9b89755
+#### 설계 및 코드 함수 기능 설명, 실행 결과 : https://versed-printer-482.notion.site/354589037a3f802ab749c491a9b89755
 
 ----
 ## 1. 프로젝트 주제 및 개요
