@@ -133,7 +133,7 @@ public class SubscriptionService implements ICRUD {
             if(serviceIndex == 0) return;
             else if(serviceIndex > 0 && serviceIndex <= list.size())
                 break;
-            // 예외 처리
+                // 예외 처리
             else System.out.println("Wrong number. Enter a number between 1 and " + list.size() + ".");
         }
         // 선택된 인덱스의 정보 출력
