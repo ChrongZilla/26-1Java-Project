@@ -208,9 +208,35 @@ public class SubscriptionService implements ICRUD {
         System.out.println("Service deleted.\n");
     }
 
-    public void sortByName() {
-        list.sort(Comparator.comparing(Subscription::getServiceName));
-        System.out.println("Sorted by name!");
+    public void sortService() {
+        System.out.print("By what criteria would you like to sort? (1.Service name  2.Category  3.Payment Date  4.Payment Method  5.Price) :");
+        int sortNum = sc.nextInt();
+        sc.nextLine(); // 입력 버퍼 제거
+        switch(sortNum) {
+            case 1:
+                list.sort(Comparator.comparing(Subscription::getServiceName));
+                System.out.println("Sorted by service name!");
+                break;
+            case 2:
+                list.sort(Comparator.comparing(Subscription::getCategory));
+                System.out.println("Sorted by category!");
+                break;
+            case 3:
+                list.sort(Comparator.comparingInt(Subscription::getPaymentDate));
+                System.out.println("Sorted by payment date!");
+                break;
+            case 4:
+                list.sort(Comparator.comparing(Subscription::getPaymentMethod));
+                System.out.println("Sorted by payment method!");
+                break;
+            case 5:
+                list.sort(Comparator.comparingInt(Subscription::getPrice));
+                System.out.println("Sorted by price!");
+                break;
+            default:
+                System.out.println("Wrong number. Please input between 1 to 5.");
+                break;
+        }
         printService();
     }
 
