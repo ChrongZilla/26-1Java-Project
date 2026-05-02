@@ -382,7 +382,7 @@ public class SubscriptionService implements ICRUD {
             System.out.print("Payment method (1.Kakao  2.Naver  3.Card  4.AppStore) : ");
             int searchPaymentMethod = sc.nextInt();
 
-            sc.nextLine();
+            sc.nextLine(); // 입력 버퍼 제거
 
             System.out.println("---------------------------------------------------------");
             System.out.println("Service Name      Category    P_Date  P_Method     Price");
