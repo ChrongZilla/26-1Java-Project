@@ -209,7 +209,7 @@ public class SubscriptionService implements ICRUD {
     }
 
     public void sortService() {
-        System.out.print("By what criteria would you like to sort? (1.Service name  2.Category  3.Payment Date  4.Payment Method  5.Price) :");
+        System.out.print("By what criteria would you like to sort? (1.Service name  2.Category  3.Payment Date  4.Payment Method  5.Price) : ");
         int sortNum = sc.nextInt();
         sc.nextLine(); // 입력 버퍼 제거
         switch(sortNum) {
